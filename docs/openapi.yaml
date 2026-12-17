@@ -2,8 +2,7 @@ openapi: 3.1.0
 info:
   title: LANmeter HTTP contract
   version: 1.0.0
-  description: 'Этап 1: контракт будущего мониторинга. Реализован только GET /api/health. /api/v1 — этап
-    3. Все JSON объекты закрыты (неизвестные поля отклоняются); версия URI меняется при несовместимых
+  description: 'Этап 3: реализованы GET /api/health и операции /api/v1. Все JSON объекты закрыты (неизвестные поля отклоняются); версия URI меняется при несовместимых
     изменениях. Ошибки межполевых инвариантов: 400. Только доверенная LAN, HTTP без аутентификации; UUID
     не удостоверяет отправителя.'
 servers:
@@ -544,8 +543,8 @@ components:
           type: string
           minLength: 1
           maxLength: 512
-      description: Минимальный JSON ошибки без stack trace. Эти ответы относятся к будущим /api/v1; текущий
-        каркас использует стандартные 404 Spring.
+      description: Минимальный JSON ошибки операций /api/v1 без stack trace. Неизвестные маршруты вне
+        описанных операций используют стандартный ответ Spring.
     Health:
       type: object
       additionalProperties: false

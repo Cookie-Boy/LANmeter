@@ -14,3 +14,9 @@ server:
   error:
     include-message: never
     include-stacktrace: never
+  tomcat:
+    connection-timeout: 10s
+lanmeter:
+  stale-after-seconds: ${LANMETER_STALE_AFTER_SECONDS:30}
+  retention-days: ${LANMETER_RETENTION_DAYS:7}
+  cleanup-interval-ms: ${LANMETER_CLEANUP_INTERVAL_MS:3600000}

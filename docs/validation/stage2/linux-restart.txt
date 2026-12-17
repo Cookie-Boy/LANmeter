@@ -1,0 +1,15 @@
+collector: 2026/12/18 03:31:58 nodeId=a74592d2-c09b-48e1-81e0-8738c09452ce server=http://127.0.0.1:48701 interval=5s state-file=/tmp/lanmeter-stage2-final/node-id
+collector: 2026/12/18 03:31:58 узел зарегистрирован: a74592d2-c09b-48e1-81e0-8738c09452ce
+collector: 2026/12/18 03:32:03 снимок принят: measurementId=5398d725-2b49-4ae6-b118-019ba6570669 measuredAt=2026-12-17T20:32:03.252Z
+collector: 2026/12/18 03:32:08 временная ошибка отправки: Post "http://127.0.0.1:48701/api/v1/nodes/a74592d2-c09b-48e1-81e0-8738c09452ce/measurements": dial tcp 127.0.0.1:48701: connect: connection refused
+collector: 2026/12/18 03:32:09 временная ошибка отправки: Post "http://127.0.0.1:48701/api/v1/nodes/a74592d2-c09b-48e1-81e0-8738c09452ce/measurements": dial tcp 127.0.0.1:48701: connect: connection refused
+collector: 2026/12/18 03:32:10 временная ошибка отправки: Post "http://127.0.0.1:48701/api/v1/nodes/a74592d2-c09b-48e1-81e0-8738c09452ce/measurements": dial tcp 127.0.0.1:48701: connect: connection refused
+collector: 2026/12/18 03:32:11 временная ошибка отправки: Post "http://127.0.0.1:48701/api/v1/nodes/a74592d2-c09b-48e1-81e0-8738c09452ce/measurements": dial tcp 127.0.0.1:48701: connect: connection refused
+collector: 2026/12/18 03:32:12 временная ошибка отправки: Post "http://127.0.0.1:48701/api/v1/nodes/a74592d2-c09b-48e1-81e0-8738c09452ce/measurements": dial tcp 127.0.0.1:48701: connect: connection refused
+collector: 2026/12/18 03:32:13 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 03:32:13 временная ошибка отправки: Post "http://127.0.0.1:48701/api/v1/nodes/a74592d2-c09b-48e1-81e0-8738c09452ce/measurements": dial tcp 127.0.0.1:48701: connect: connection refused
+collector: 2026/12/18 03:32:14 временная ошибка отправки: POST: HTTP 404: {"code": "NODE_NOT_FOUND", "message": "Test receiver restarted or node unregistered"}
+collector: 2026/12/18 03:32:15 узел зарегистрирован: a74592d2-c09b-48e1-81e0-8738c09452ce
+collector: 2026/12/18 03:32:15 снимок принят: measurementId=c8c98d72-e459-4647-b34a-e80b47ef9b7f measuredAt=2026-12-17T20:32:13.260Z
+collector: 2026/12/18 03:32:18 снимок принят: measurementId=f83b56e8-f40f-433a-8b9f-d3ea78283ecd measuredAt=2026-12-17T20:32:18.263Z
+collector: 2026/12/18 03:32:18 остановлен

@@ -5,8 +5,14 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"github.com/Cookie-Boy/LANmeter/collector/internal/delivery"
+	"github.com/Cookie-Boy/LANmeter/collector/internal/identity"
+	"github.com/Cookie-Boy/LANmeter/collector/internal/metrics"
+	"github.com/Cookie-Boy/LANmeter/collector/internal/runner"
 	"io"
+	"log"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"time"
 
@@ -18,12 +24,12 @@ func run(args []string, out io.Writer) error {
 	flags := flag.NewFlagSet("collector", flag.ContinueOnError)
 	flags.SetOutput(out)
 	server := flags.String("server", "", "адрес сервера, например http://192.168.1.10:8080")
-	interval := flags.Duration("interval", 10*time.Second, "интервал будущей отправки (от 5s до 5m)")
+	interval := flags.Duration("interval", 10*time.Second, "интервал отправки (от 5s до 5m)")
 	stateFile := flags.String("state-file", "", "файл UUID; по умолчанию <UserConfigDir>/LANmeter/node-id")
 	checkHost := flags.Bool("check-host", false, "проверить чтение сведений об ОС через gopsutil и завершиться")
 	version := flags.Bool("version", false, "показать версию")
 	flags.Usage = func() {
-		fmt.Fprintln(out, "LANmeter collector 0.1.0 — каркас сборщика метрик.\nСбор и отправка измерений будут реализованы на этапе 2.\nИспользование: collector --server http://<сервер>:8080 [параметры]")
+		fmt.Fprintln(out, "LANmeter collector 0.2.0 — сборщик метрик.\nИспользование: collector --server http://<сервер>:8080 [параметры]")
 		flags.PrintDefaults()
 	}
 	if err := flags.Parse(args); err != nil {
@@ -36,7 +42,7 @@ func run(args []string, out io.Writer) error {
 		return fmt.Errorf("неожиданные аргументы: %v", flags.Args())
 	}
 	if *version {
-		_, err := fmt.Fprintln(out, "LANmeter collector 0.1.0 (foundation)")
+		_, err := fmt.Fprintln(out, "LANmeter collector 0.2.0")
 		return err
 	}
 	if *checkHost {
@@ -59,7 +65,20 @@ func run(args []string, out io.Writer) error {
 		}
 		*stateFile = filepath.Join(dir, "LANmeter", "node-id")
 	}
-	_, err := fmt.Fprintf(out, "Каркас LANmeter: server=%s interval=%s state-file=%s\nСбор и отправка пока не реализованы; файл UUID не создаётся.\n", *server, *interval, *stateFile)
+	id, err := identity.Load(*stateFile)
+	if err != nil {
+		return fmt.Errorf("файл идентичности: %w", err)
+	}
+	logger := log.New(out, "collector: ", log.LstdFlags)
+	logger.Printf("nodeId=%s server=%s interval=%s state-file=%s", id, *server, *interval, *stateFile)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	r := runner.Runner{Interval: *interval, Info: metrics.NodeInfo, NewSource: func(ctx context.Context) runner.Source { return metrics.NewSampler(ctx) }, Sender: delivery.New(*server, id, logger.Printf), Log: logger.Printf}
+	err = r.Run(ctx)
+	if errors.Is(err, context.Canceled) {
+		logger.Print("остановлен")
+		return nil
+	}
 	return err
 }
 

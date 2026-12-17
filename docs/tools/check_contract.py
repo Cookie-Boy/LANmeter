@@ -1,4 +1,5 @@
 """Validate the OpenAPI document, its examples and cross-field invariants."""
+import argparse
 import copy
 import json
 import math
@@ -70,6 +71,11 @@ def semantic_rules(name, value):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--generated-dir', type=Path, help='actual node-info.json and measurement.json from Go test')
+    parser.add_argument('--received-jsonl', type=Path, help='actual payload log from test_receiver.py')
+    parser.add_argument("--responses-jsonl", type=Path, help="actual production API responses with schema/body")
+    args = parser.parse_args()
     spec = yaml.safe_load((DOCS / "openapi.yaml").read_text(encoding="utf-8"))
     validate(spec, base_uri=(DOCS / "openapi.yaml").as_uri())
     examples = load_json(DOCS / "examples/schemas.json")
@@ -79,6 +85,22 @@ def main():
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(value)
         semantic_rules(name, value)
 
+    actual = 0
+    if args.generated_dir:
+        for filename, schema in [('node-info.json', 'NodeInfo'), ('measurement.json', 'Measurement')]:
+            check(schema, load_json(args.generated_dir / filename))
+            actual += 1
+    if args.received_jsonl:
+        for line in args.received_jsonl.read_text(encoding='utf-8').splitlines():
+            record = json.loads(line)
+            check('Uuid', record['nodeId'])
+            check('NodeInfo' if record['method'] == 'PUT' else 'Measurement', record['payload'])
+            actual += 1
+    if args.responses_jsonl:
+        for line in args.responses_jsonl.read_text(encoding="utf-8").splitlines():
+            record = json.loads(line)
+            check(record["schema"], record["body"])
+            actual += 1
     loaded = {}
     for filename, schema in examples.items():
         value = load_json(DOCS / "examples" / filename)
@@ -132,7 +154,7 @@ def main():
     reserved["memory"]["availableBytes"] = 0
     check("Measurement", reserved)
     print(f"OpenAPI 3.1 valid; {len(examples)} JSON examples; 6 error examples; "
-          f"{len(mutations)} invalid measurements rejected; null/empty metrics accepted.")
+          f"{len(mutations)} invalid measurements rejected; null/empty metrics accepted; {actual} actual payloads validated.")
 
 
 if __name__ == "__main__":

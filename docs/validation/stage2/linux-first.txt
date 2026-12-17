@@ -1,0 +1,5 @@
+collector: 2026/12/18 03:31:48 nodeId=a74592d2-c09b-48e1-81e0-8738c09452ce server=http://127.0.0.1:48701 interval=5s state-file=/tmp/lanmeter-stage2-final/node-id
+collector: 2026/12/18 03:31:48 узел зарегистрирован: a74592d2-c09b-48e1-81e0-8738c09452ce
+collector: 2026/12/18 03:31:53 снимок принят: measurementId=58f54686-b5f0-45ac-857e-40f259e6fcb5 measuredAt=2026-12-17T20:31:53.214Z
+collector: 2026/12/18 03:31:58 снимок принят: measurementId=75f6b5c1-492e-470f-b077-7252654557b7 measuredAt=2026-12-17T20:31:58.220Z
+collector: 2026/12/18 03:31:58 остановлен

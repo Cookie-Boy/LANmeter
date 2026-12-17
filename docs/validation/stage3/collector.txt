@@ -1,0 +1,16 @@
+collector: 2026/12/18 03:48:37 nodeId=6e774816-a15b-46d1-9520-a3b1695e538a server=http://127.0.0.1:38671 interval=5s state-file=/tmp/lanmeter-stage3-live/node-id
+collector: 2026/12/18 03:48:37 узел зарегистрирован: 6e774816-a15b-46d1-9520-a3b1695e538a
+collector: 2026/12/18 03:48:42 снимок принят: measurementId=137f2a1b-5f66-456f-b5c0-14e025069249 measuredAt=2026-12-17T20:48:42.609Z
+collector: 2026/12/18 03:48:47 снимок принят: measurementId=fe4dd570-699b-4a07-a7c2-d43d5fedace5 measuredAt=2026-12-17T20:48:47.615Z
+collector: 2026/12/18 03:48:52 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:53 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:54 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:55 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:56 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:57 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 03:48:57 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:58 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:48:59 временная ошибка отправки: Post "http://127.0.0.1:38671/api/v1/nodes/6e774816-a15b-46d1-9520-a3b1695e538a/measurements": dial tcp 127.0.0.1:38671: connect: connection refused
+collector: 2026/12/18 03:49:00 снимок принят: measurementId=592efc43-0335-41b8-a631-926b3e35c880 measuredAt=2026-12-17T20:48:57.627Z
+collector: 2026/12/18 03:49:02 снимок принят: measurementId=0af45dbe-1ba0-4512-ae98-5786924526e0 measuredAt=2026-12-17T20:49:02.629Z
+collector: 2026/12/18 03:49:02 остановлен

@@ -1,0 +1,161 @@
+{
+  "nodeId": "a74592d2-c09b-48e1-81e0-8738c09452ce",
+  "postCount": 5,
+  "putCount": 3,
+  "uuidSurvivedRestart": true,
+  "outageRecovered": true,
+  "reregisteredAfter404": true,
+  "allChildrenExitedZero": true,
+  "comparisons": [
+    {
+      "measurementId": "58f54686-b5f0-45ac-857e-40f259e6fcb5",
+      "cpuCollectorPercent": 7.446808510646403,
+      "cpuProcStatPercent": 7.48865355521936,
+      "sampleDurationMs": 5004,
+      "comparisonEndOffsetMs": 14,
+      "memoryCollector": {
+        "totalBytes": 7573151744,
+        "availableBytes": 1567952896,
+        "freeBytes": 555286528
+      },
+      "memoryProcMeminfo": {
+        "MemTotal": 7573151744,
+        "MemFree": 553189376,
+        "MemAvailable": 1565855744
+      },
+      "rootCollector": {
+        "mountPoint": "/",
+        "device": "/dev/nvme0n1p8",
+        "fsType": "ext4",
+        "totalBytes": 122446753792,
+        "freeBytes": 46899257344,
+        "availableBytes": 40645664768
+      },
+      "rootStatvfs": {
+        "total": 122446753792,
+        "free": 46899257344,
+        "available": 40645664768
+      }
+    },
+    {
+      "measurementId": "75f6b5c1-492e-470f-b077-7252654557b7",
+      "cpuCollectorPercent": 6.02531645567554,
+      "cpuProcStatPercent": 6.097253716301331,
+      "sampleDurationMs": 5005,
+      "comparisonEndOffsetMs": 37,
+      "memoryCollector": {
+        "totalBytes": 7573151744,
+        "availableBytes": 1539436544,
+        "freeBytes": 526753792
+      },
+      "memoryProcMeminfo": {
+        "MemTotal": 7573151744,
+        "MemFree": 521162752,
+        "MemAvailable": 1533845504
+      },
+      "rootCollector": {
+        "mountPoint": "/",
+        "device": "/dev/nvme0n1p8",
+        "fsType": "ext4",
+        "totalBytes": 122446753792,
+        "freeBytes": 46899253248,
+        "availableBytes": 40645660672
+      },
+      "rootStatvfs": {
+        "total": 122446753792,
+        "free": 46899253248,
+        "available": 40645660672
+      }
+    },
+    {
+      "measurementId": "5398d725-2b49-4ae6-b118-019ba6570669",
+      "cpuCollectorPercent": 6.1628201876547815,
+      "cpuProcStatPercent": 6.202723146747358,
+      "sampleDurationMs": 5000,
+      "comparisonEndOffsetMs": 35,
+      "memoryCollector": {
+        "totalBytes": 7573151744,
+        "availableBytes": 1535717376,
+        "freeBytes": 522928128
+      },
+      "memoryProcMeminfo": {
+        "MemTotal": 7573151744,
+        "MemFree": 520306688,
+        "MemAvailable": 1532833792
+      },
+      "rootCollector": {
+        "mountPoint": "/",
+        "device": "/dev/nvme0n1p8",
+        "fsType": "ext4",
+        "totalBytes": 122446753792,
+        "freeBytes": 46899257344,
+        "availableBytes": 40645664768
+      },
+      "rootStatvfs": {
+        "total": 122446753792,
+        "free": 46899257344,
+        "available": 40645664768
+      }
+    },
+    {
+      "measurementId": "c8c98d72-e459-4647-b34a-e80b47ef9b7f",
+      "cpuCollectorPercent": 8.738601823684027,
+      "cpuProcStatPercent": 8.742756361803982,
+      "sampleDurationMs": 5002,
+      "comparisonEndOffsetMs": -16,
+      "memoryCollector": {
+        "totalBytes": 7573151744,
+        "availableBytes": 1691729920,
+        "freeBytes": 599572480
+      },
+      "memoryProcMeminfo": {
+        "MemTotal": 7573151744,
+        "MemFree": 601669632,
+        "MemAvailable": 1693827072
+      },
+      "rootCollector": {
+        "mountPoint": "/",
+        "device": "/dev/nvme0n1p8",
+        "fsType": "ext4",
+        "totalBytes": 122446753792,
+        "freeBytes": 46899245056,
+        "availableBytes": 40645652480
+      },
+      "rootStatvfs": {
+        "total": 122446753792,
+        "free": 46899245056,
+        "available": 40645652480
+      }
+    },
+    {
+      "measurementId": "f83b56e8-f40f-433a-8b9f-d3ea78283ecd",
+      "cpuCollectorPercent": 8.039563783916426,
+      "cpuProcStatPercent": 8.072653884964687,
+      "sampleDurationMs": 5002,
+      "comparisonEndOffsetMs": 9,
+      "memoryCollector": {
+        "totalBytes": 7573151744,
+        "availableBytes": 1528188928,
+        "freeBytes": 494587904
+      },
+      "memoryProcMeminfo": {
+        "MemTotal": 7573151744,
+        "MemFree": 492265472,
+        "MemAvailable": 1525866496
+      },
+      "rootCollector": {
+        "mountPoint": "/",
+        "device": "/dev/nvme0n1p8",
+        "fsType": "ext4",
+        "totalBytes": 122446753792,
+        "freeBytes": 46899228672,
+        "availableBytes": 40645636096
+      },
+      "rootStatvfs": {
+        "total": 122446753792,
+        "free": 46899228672,
+        "available": 40645636096
+      }
+    }
+  ]
+}

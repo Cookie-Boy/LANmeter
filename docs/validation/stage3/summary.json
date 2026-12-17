@@ -1,0 +1,20 @@
+{
+  "nodeId": "6e774816-a15b-46d1-9520-a3b1695e538a",
+  "registeredAt": "2026-12-17T20:48:37.589Z",
+  "measurementsBeforeRestart": 2,
+  "measurementsAfterRecovery": 4,
+  "allOriginalMeasurementsPreserved": true,
+  "registeredAtPreserved": true,
+  "duplicatePreservedReceivedAtAndFreshness": true,
+  "collectorRecoveredAfterOutage": true,
+  "fileDatabaseBytes": 40960,
+  "allChildrenStoppedGracefully": true,
+  "serverExitCodes": [
+    143,
+    143
+  ],
+  "collectorExitCode": 0,
+  "responsesChecked": 17,
+  "jarSha256": "1d349659f16277f4542ff19123eaf155cc68b64e9fffc0b040eedc498082a1f7",
+  "collectorSha256": "966b8ab62402f3b6a385aa15acd74aa37c7436cb5ab1ca399b913d9de1d2ce1a"
+}

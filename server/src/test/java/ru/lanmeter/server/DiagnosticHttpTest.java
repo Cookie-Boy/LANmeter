@@ -22,7 +22,7 @@ class DiagnosticHttpTest {
     DataSource dataSource;
 
     @Test
-    void startsWithDatabaseAndExposesOnlyDiagnosticApi() throws Exception {
+    void startsWithDatabaseAndExposesDiagnosticAndMonitoringApi() throws Exception {
         try (var connection = dataSource.getConnection()) {
             assertTrue(connection.isValid(1));
         }
@@ -34,7 +34,7 @@ class DiagnosticHttpTest {
             assertEquals("LANmeter", diagnostic.path("application").asString());
             assertEquals("UP", diagnostic.path("status").asString());
             assertEquals("foundation", diagnostic.path("stage").asString());
-            assertEquals(404, client.send(request("/api/v1/nodes"), HttpResponse.BodyHandlers.discarding()).statusCode());
+            assertEquals(200, client.send(request("/api/v1/nodes"), HttpResponse.BodyHandlers.discarding()).statusCode());
         }
     }
 
