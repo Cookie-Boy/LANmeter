@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: lanmeter
+  datasource:
+    url: ${LANMETER_DB_URL:jdbc:h2:file:./data/lanmeter}
+    username: ${LANMETER_DB_USER:sa}
+    password: ${LANMETER_DB_PASSWORD:}
+  sql:
+    init:
+      mode: never
+server:
+  address: ${LANMETER_BIND_ADDRESS:127.0.0.1}
+  port: ${LANMETER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never

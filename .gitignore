@@ -1,0 +1,24 @@
+# Build outputs and dependency caches
+collector/bin/
+server/.gradle/
+server/build/
+web/node_modules/
+web/dist/
+web/.yarn/
+web/*.tsbuildinfo
+__pycache__/
+.venv/
+# Local node identity, H2 files and environment
+data/
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+*.log
+# Editor and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

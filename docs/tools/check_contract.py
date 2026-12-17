@@ -1,0 +1,139 @@
+"""Validate the OpenAPI document, its examples and cross-field invariants."""
+import copy
+import json
+import math
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import ValidationError
+from openapi_spec_validator import validate
+
+DOCS = Path(__file__).resolve().parents[1]
+
+
+def load_json(path):
+    def reject_constant(value):
+        raise ValueError(f"Non-JSON number: {value}")
+    return json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
+
+
+def timestamp(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def measurement_rules(value):
+    cpu = value["cpu"]["usagePercent"]
+    assert cpu is None or math.isfinite(cpu), "CPU must be finite"
+    memory = value["memory"]
+    total, available, free = (memory[k] for k in ("totalBytes", "availableBytes", "freeBytes"))
+    assert total is None or total > 0, "RAM total must be positive"
+    for left, right in ((available, total), (free, total)):
+        assert left is None or right is None or left <= right, "RAM ordering"
+    filesystems = value["filesystems"]
+    if filesystems is not None:
+        mounts = [fs["mountPoint"] for fs in filesystems]
+        assert len(set(mounts)) == len(mounts), "Duplicate mount point"
+        for fs in filesystems:
+            total, free, available = (fs[k] for k in ("totalBytes", "freeBytes", "availableBytes"))
+            assert total is None or total > 0, "Filesystem total must be positive"
+            for left, right in ((available, free), (free, total), (available, total)):
+                assert left is None or right is None or left <= right, "Filesystem ordering"
+
+
+def state_rules(value, evaluated_at, stale_after):
+    latest = value["latest"]
+    if latest is None:
+        assert value["lastReceivedAt"] is None and value["freshness"] == "no_data"
+    else:
+        measurement_rules(latest["measurement"])
+        assert value["lastReceivedAt"] == latest["receivedAt"]
+        age = (timestamp(evaluated_at) - timestamp(latest["receivedAt"])).total_seconds()
+        assert value["freshness"] == ("fresh" if age <= stale_after else "stale")
+
+
+def semantic_rules(name, value):
+    if name == "Measurement":
+        measurement_rules(value)
+    elif name == "NodeDetail":
+        state_rules(value["node"], value["evaluatedAt"], value["staleAfterSeconds"])
+    elif name == "NodeList":
+        for node in value["items"]:
+            state_rules(node, value["evaluatedAt"], value["staleAfterSeconds"])
+    elif name == "History":
+        keys = []
+        for stored in value["items"]:
+            measurement_rules(stored["measurement"])
+            keys.append((timestamp(stored["receivedAt"]), stored["measurement"]["measurementId"]))
+        assert keys == sorted(keys) and len(set(keys)) == len(keys)
+
+
+def main():
+    spec = yaml.safe_load((DOCS / "openapi.yaml").read_text(encoding="utf-8"))
+    validate(spec, base_uri=(DOCS / "openapi.yaml").as_uri())
+    examples = load_json(DOCS / "examples/schemas.json")
+
+    def check(name, value):
+        schema = {"$ref": "#/components/schemas/" + name, "components": spec["components"]}
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(value)
+        semantic_rules(name, value)
+
+    loaded = {}
+    for filename, schema in examples.items():
+        value = load_json(DOCS / "examples" / filename)
+        example = spec["components"]["examples"][Path(filename).stem]
+        assert example["externalValue"] == "./examples/" + filename
+        check(schema, value)
+        loaded[Path(filename).stem] = value
+
+    # Validate inline HTTP error examples too.
+    for response in spec["components"]["responses"].values():
+        check("Error", response["content"]["application/json"]["example"])
+
+    # Guard the important distinctions against accidental schema/rule relaxation.
+    valid = loaded["measurement-linux"]
+    mutations = []
+    missing = copy.deepcopy(valid)
+    del missing["memory"]["availableBytes"]
+    mutations.append(missing)
+    unknown = copy.deepcopy(valid)
+    unknown["unknownMetric"] = 1
+    mutations.append(unknown)
+    for path, invalid_value in [(("cpu", "usagePercent"), 101), (("cpu", "usagePercent"), -1),
+                                (("memory", "availableBytes"), valid["memory"]["totalBytes"] + 1),
+                                (("memory", "freeBytes"), -1),
+                                (("memory", "totalBytes"), 2**53)]:
+        changed = copy.deepcopy(valid)
+        changed[path[0]][path[1]] = invalid_value
+        mutations.append(changed)
+    duplicate = copy.deepcopy(valid)
+    duplicate["filesystems"].append(copy.deepcopy(duplicate["filesystems"][0]))
+    mutations.append(duplicate)
+    invalid_time = copy.deepcopy(valid)
+    invalid_time["measuredAt"] = "2026-12-18T03:00:10+07:00"
+    mutations.append(invalid_time)
+    for changed in mutations:
+        try:
+            check("Measurement", changed)
+        except (ValidationError, AssertionError):
+            pass
+        else:
+            raise AssertionError("Invalid measurement was accepted")
+
+    unavailable = copy.deepcopy(valid)
+    unavailable["cpu"]["usagePercent"] = None
+    unavailable["memory"] = dict.fromkeys(unavailable["memory"], None)
+    for filesystems in (None, []):
+        unavailable["filesystems"] = filesystems
+        check("Measurement", unavailable)
+    # Available is an OS estimate with reserves, not simply free plus cache.
+    reserved = copy.deepcopy(valid)
+    reserved["memory"]["availableBytes"] = 0
+    check("Measurement", reserved)
+    print(f"OpenAPI 3.1 valid; {len(examples)} JSON examples; 6 error examples; "
+          f"{len(mutations)} invalid measurements rejected; null/empty metrics accepted.")
+
+
+if __name__ == "__main__":
+    main()
