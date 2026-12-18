@@ -1,0 +1,44 @@
+{
+  "frontendTests": 9,
+  "serverTests": [
+    {
+      "name": "ru.lanmeter.server.SchemaTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "ru.lanmeter.server.DiagnosticHttpTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "ru.lanmeter.server.TelemetryHttpTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "realHistoryCountsAtSnapshots": [
+    15,
+    15,
+    33
+  ],
+  "validatedApiResponses": 16,
+  "jarSha256": "fa024f59e9d1bd0213882d138712cb21ab730a7118e3934ddbadea743d96880e",
+  "asset": "index-l8AQ90p-.js",
+  "allDistFilesMatchJar": true,
+  "processes": {
+    "allStopped": true,
+    "exitCodes": [
+      143,
+      0,
+      143,
+      0
+    ]
+  },
+  "fixtures": "one explicit no_data registration; no fabricated measurements",
+  "windowsRuntime": "deferred by user; not tested",
+  "otherComputerLan": "deferred; own laptop LAN IPv4 browser check only"
+}

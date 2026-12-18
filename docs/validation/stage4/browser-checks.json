@@ -1,0 +1,33 @@
+{
+  "realNode": "a6b5f445-65db-4241-8500-ee9fa6c97ffd",
+  "testRegistrationOnly": "cce37db3-b15f-44aa-b7f4-284698b634c4",
+  "productionOrigin": "http://192.168.1.121:18084",
+  "asset": "/assets/index-l8AQ90p-.js",
+  "checks": [
+    "empty list",
+    "registered no_data and unknown metrics",
+    "real Linux CPU RAM filesystems",
+    "automatic and manual refresh",
+    "periods 15m 1h 24h",
+    "keyboard point inspection",
+    "stale after collector stop",
+    "unknown-node 404",
+    "server outage preserves data and history",
+    "server recovery clears errors",
+    "direct hash route from production JAR",
+    "same-origin API over own LAN IPv4",
+    "wide and narrow layouts",
+    "keyboard horizontal table scroll",
+    "skip-link focuses main without changing route"
+  ],
+  "narrowLayout": {
+    "content": 341,
+    "width": 341
+  },
+  "tableLayout": {
+    "content": 650,
+    "scrolled": 3.1818180084228516,
+    "width": 307
+  },
+  "consoleErrorsOnFinalLanPage": []
+}

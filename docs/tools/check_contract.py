@@ -1,6 +1,7 @@
 """Validate the OpenAPI document, its examples and cross-field invariants."""
 import argparse
 import copy
+import csv
 import json
 import math
 from datetime import datetime
@@ -62,6 +63,23 @@ def semantic_rules(name, value):
     elif name == "NodeList":
         for node in value["items"]:
             state_rules(node, value["evaluatedAt"], value["staleAfterSeconds"])
+    elif name == "Analysis":
+        total = value['totalMeasurements']
+        assert timestamp(value['from']) < timestamp(value['to'])
+        assert (timestamp(value['to'])-timestamp(value['from'])).total_seconds() <= 86400
+        assert value['gapCount'] <= max(0, total-1)
+        for name, maximum in [('cpu', 100), ('ramAvailable', 9007199254740991)]:
+            metric = value[name]
+            known = metric['knownCount']
+            assert known + metric['unknownCount'] == total
+            expected = 'unavailable' if known == 0 else 'partial' if known < total else 'single' if known == 1 else 'observed'
+            assert metric['status'] == expected
+            assert (metric['mean'] is None) == (known == 0)
+            if known:
+                assert 0 <= metric['mean'] <= maximum
+                assert timestamp(value['from']) <= timestamp(metric['firstReceivedAt']) <= timestamp(metric['lastReceivedAt']) < timestamp(value['to'])
+            else:
+                assert metric['firstReceivedAt'] is None and metric['lastReceivedAt'] is None
     elif name == "History":
         keys = []
         for stored in value["items"]:
@@ -109,6 +127,16 @@ def main():
         check(schema, value)
         loaded[Path(filename).stem] = value
 
+    # The downloadable CSV example has one measurement row per snapshot, separate volumes and a final manifest.
+    with (DOCS / 'examples/history.csv').open(encoding='utf-8-sig', newline='') as source:
+        csv_rows = list(csv.DictReader(source))
+    assert all(len(row) == 22 and None not in row for row in csv_rows)
+    assert csv_rows[-1]['record_type'] == 'summary'
+    assert sum(row['record_type'] == 'measurement' for row in csv_rows) == int(csv_rows[-1]['measurement_count'])
+    assert sum(row['record_type'] == 'filesystem' for row in csv_rows) == int(csv_rows[-1]['filesystem_count'])
+    assert all(not row[field] for row in csv_rows if row['record_type'] == 'filesystem'
+               for field in ['cpu_usage_percent', 'ram_total_bytes', 'ram_available_bytes', 'ram_free_bytes'])
+
     # Validate inline HTTP error examples too.
     for response in spec["components"]["responses"].values():
         check("Error", response["content"]["application/json"]["example"])
@@ -154,7 +182,7 @@ def main():
     reserved["memory"]["availableBytes"] = 0
     check("Measurement", reserved)
     print(f"OpenAPI 3.1 valid; {len(examples)} JSON examples; 6 error examples; "
-          f"{len(mutations)} invalid measurements rejected; null/empty metrics accepted; {actual} actual payloads validated.")
+          f"{len(mutations)} invalid measurements rejected; null/empty metrics accepted; {actual} actual payloads validated; CSV example checked.")
 
 
 if __name__ == "__main__":

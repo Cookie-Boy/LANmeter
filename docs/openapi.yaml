@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: LANmeter HTTP contract
   version: 1.0.0
-  description: 'Этап 3: реализованы GET /api/health и операции /api/v1. Все JSON объекты закрыты (неизвестные поля отклоняются); версия URI меняется при несовместимых
-    изменениях. Ошибки межполевых инвариантов: 400. Только доверенная LAN, HTTP без аутентификации; UUID
-    не удостоверяет отправителя.'
+  description: 'Этап 3: реализованы GET /api/health и операции /api/v1. Все JSON объекты закрыты (неизвестные
+    поля отклоняются); версия URI меняется при несовместимых изменениях. Ошибки межполевых инвариантов:
+    400. Только доверенная LAN, HTTP без аутентификации; UUID не удостоверяет отправителя.'
 servers:
 - url: http://localhost:8080
   description: В LAN заменить localhost на адрес Linux-сервера.
@@ -15,6 +15,8 @@ tags:
   description: Сведения и состояние узлов.
 - name: Measurements
   description: Приём и чтение снимков.
+- name: Analysis
+  description: 'Текущая версия: анализ и полный CSV фиксированного окна.'
 security: []
 paths:
   /api/health:
@@ -226,6 +228,118 @@ paths:
               examples:
                 history:
                   $ref: '#/components/examples/history'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/v1/nodes/{nodeId}/analysis:
+    parameters:
+    - name: nodeId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Uuid'
+    - name: from
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/Timestamp'
+    - name: to
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/Timestamp'
+    get:
+      operationId: analyzeNode
+      tags:
+      - Analysis
+      summary: Полная сводка наблюдений окна
+      x-implementation-stage: 5
+      description: 'from < to, окно <=24h. Полная выборка одного snapshot БД, включая >20000 записей.
+        Считаются только сохранённые на момент generatedAt измерения. Средние sum(known)/knownCount без
+        весов, включая 0; null исключаются раздельно для CPU/RAM. Ничего не восстанавливается через разрывы.
+        Нагрузка O(N), только явно выбранный узел. Формулы и ограничения: docs/analysis.md.'
+      responses:
+        '200':
+          description: Сводка окна, даже если оно пусто.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analysis'
+              examples:
+                analysis:
+                  $ref: '#/components/examples/analysis'
+                analysis-empty:
+                  $ref: '#/components/examples/analysis-empty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/v1/nodes/{nodeId}/history.csv:
+    parameters:
+    - name: nodeId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Uuid'
+    - name: from
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/Timestamp'
+    - name: to
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/Timestamp'
+    get:
+      operationId: exportNodeHistoryCsv
+      tags:
+      - Analysis
+      summary: Полный CSV сохранённой истории окна
+      x-implementation-stage: 5
+      description: 'from < to, окно <=24h. Один snapshot БД, полная выгрузка без лимита страниц. До заголовков
+        файл полностью готовится во временном каталоге, после ответа удаляется. UTF-8 BOM, RFC4180, CRLF;
+        пустое поле — null/неприменимо. Типы строк: measurement (CPU/RAM один раз), filesystem (только
+        один том, CPU/RAM пусты), summary (границы UTC, generatedAt, контрольные количества). filesystems_state=unknown/empty/present.
+        Порядок receivedAt, measurementId, ordinal тома. Текст, начинающийся с пробелов/контролов и =
+        + - @, получает префикс апострофа перед CSV-экранированием. Точная структура и пример: docs/analysis.md
+        и examples/history.csv. Отсутствие итогового summary или несоответствие количеств означает неполную
+        выгрузку.'
+      responses:
+        '200':
+          description: Полный CSV, включая header и summary при пустой истории.
+          headers:
+            X-LANmeter-Measurement-Count:
+              description: Число measurement-строк, совпадает с summary.measurement_count.
+              schema:
+                type: integer
+                minimum: 0
+            X-LANmeter-Filesystem-Count:
+              description: Число filesystem-строк, совпадает с summary.filesystem_count.
+              schema:
+                type: integer
+                minimum: 0
+            Content-Length:
+              description: Полная длина файла UTF-8 в байтах, включая BOM и CRLF.
+              schema:
+                type: integer
+                minimum: 0
+            Content-Disposition:
+              description: attachment с безопасным ASCII-именем lanmeter-<UUID>-<fromUTC>-<toUTC>.csv
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
+              examples:
+                history-csv:
+                  $ref: '#/components/examples/history-csv'
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -564,6 +678,109 @@ components:
           const: foundation
       description: Диагностика процесса HTTP. Не проверяет свежесть телеметрии и не является проверкой
         готовности БД.
+    AnalysisMetric:
+      type: object
+      additionalProperties: false
+      required:
+      - mean
+      - knownCount
+      - unknownCount
+      - status
+      - firstReceivedAt
+      - lastReceivedAt
+      properties:
+        mean:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          description: Среднее известных значений, CPU в %, RAM в байтах; null при knownCount=0.
+        knownCount:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        unknownCount:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        status:
+          type: string
+          enum:
+          - unavailable
+          - single
+          - partial
+          - observed
+        firstReceivedAt:
+          anyOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - type: 'null'
+        lastReceivedAt:
+          anyOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - type: 'null'
+      description: Равные веса наблюдений, не среднее по времени. known+unknown=totalMeasurements. unavailable
+        при known=0; partial при 0<known<total; single при known=total=1; иначе observed. Нет интерполяции.
+        first/last — только известные значения, null при known=0.
+    Analysis:
+      type: object
+      additionalProperties: false
+      required:
+      - nodeId
+      - from
+      - to
+      - generatedAt
+      - complete
+      - totalMeasurements
+      - firstReceivedAt
+      - lastReceivedAt
+      - gapCount
+      - maxGapSeconds
+      - gapThresholdSeconds
+      - cpu
+      - ramAvailable
+      properties:
+        nodeId:
+          $ref: '#/components/schemas/Uuid'
+        from:
+          $ref: '#/components/schemas/Timestamp'
+        to:
+          $ref: '#/components/schemas/Timestamp'
+        generatedAt:
+          $ref: '#/components/schemas/Timestamp'
+        complete:
+          type: boolean
+          const: true
+        totalMeasurements:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        firstReceivedAt:
+          anyOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - type: 'null'
+        lastReceivedAt:
+          anyOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - type: 'null'
+        gapCount:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        maxGapSeconds:
+          type: number
+          minimum: 0
+        gapThresholdSeconds:
+          type: integer
+          minimum: 1
+        cpu:
+          $ref: '#/components/schemas/AnalysisMetric'
+        ramAvailable:
+          $ref: '#/components/schemas/AnalysisMetric'
+      description: Полная сохранённая выборка одного SERIALIZABLE snapshot, без пагинации/лимита графиков.
+        from включительно, to исключительно, ось receivedAt. first/last — все снимки; null при пустой
+        выборке. gapCount — соседние receivedAt с разностью строго > gapThresholdSeconds; maxGapSeconds=0
+        при <2 точек. Пропуски на границах окна не покрываются наблюдениями. CPU mean <=100; RAM mean
+        <=9007199254740991. Средние могут быть дробными, округлены DECIMAL128 (34 значащих цифры).
   examples:
     node-info:
       summary: node-info
@@ -598,6 +815,15 @@ components:
     node-stale:
       summary: node-stale
       externalValue: ./examples/node-stale.json
+    analysis:
+      summary: analysis
+      externalValue: ./examples/analysis.json
+    analysis-empty:
+      summary: analysis-empty
+      externalValue: ./examples/analysis-empty.json
+    history-csv:
+      summary: measurement, filesystem и завершающий summary
+      externalValue: ./examples/history.csv
   responses:
     BadRequest:
       description: '400: Некорректный JSON, поле, диапазон, UUID или параметры. code=BAD_REQUEST.'

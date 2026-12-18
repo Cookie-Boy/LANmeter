@@ -1,0 +1,263 @@
+collector: 2026/12/18 13:36:43 nodeId=94db78a3-8e48-426d-948c-4c385cfa741c server=http://127.0.0.1:18085 interval=5s state-file=/tmp/lanmeter-stage5-ui/node-id
+collector: 2026/12/18 13:36:43 узел зарегистрирован: 94db78a3-8e48-426d-948c-4c385cfa741c
+collector: 2026/12/18 13:36:48 снимок принят: measurementId=4fe5ab36-369b-4090-bb44-cbcc7ac5298d measuredAt=2026-12-18T06:36:48.555Z
+collector: 2026/12/18 13:36:53 снимок принят: measurementId=b8000fa5-b9b1-4d38-8bcb-f92805b3fc38 measuredAt=2026-12-18T06:36:53.559Z
+collector: 2026/12/18 13:36:58 снимок принят: measurementId=7e29bc48-10a9-49a4-afbb-eefebef54c5f measuredAt=2026-12-18T06:36:58.565Z
+collector: 2026/12/18 13:37:03 снимок принят: measurementId=4b3e4b0c-1561-4128-b5e6-9750bdcee81c measuredAt=2026-12-18T06:37:03.572Z
+collector: 2026/12/18 13:37:08 снимок принят: measurementId=ed9f253d-06f3-4a92-bbb9-6c6b08a0b62e measuredAt=2026-12-18T06:37:08.577Z
+collector: 2026/12/18 13:37:13 снимок принят: measurementId=ad18fb3c-bbc1-4b1e-9fd9-c3ae79f50625 measuredAt=2026-12-18T06:37:13.582Z
+collector: 2026/12/18 13:37:18 снимок принят: measurementId=132c9994-85c4-471e-aeea-13a53127c927 measuredAt=2026-12-18T06:37:18.584Z
+collector: 2026/12/18 13:37:23 снимок принят: measurementId=3a8b8e5e-a4da-43a1-8212-02fffff11194 measuredAt=2026-12-18T06:37:23.589Z
+collector: 2026/12/18 13:37:28 снимок принят: measurementId=6e8702e6-3439-4bcd-913d-32065fc4512a measuredAt=2026-12-18T06:37:28.594Z
+collector: 2026/12/18 13:37:33 снимок принят: measurementId=22702145-c2a6-4bf6-a7b8-af5e88101174 measuredAt=2026-12-18T06:37:33.599Z
+collector: 2026/12/18 13:37:38 снимок принят: measurementId=34e597a8-e29a-4b5d-90f6-9caa7bb29357 measuredAt=2026-12-18T06:37:38.605Z
+collector: 2026/12/18 13:37:43 снимок принят: measurementId=77c083dd-8a9f-4b32-a7df-4621f820663f measuredAt=2026-12-18T06:37:43.611Z
+collector: 2026/12/18 13:37:48 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:49 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:50 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:51 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:52 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:53 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:37:53 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:54 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:55 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:56 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:57 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:58 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:37:58 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:37:59 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:00 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:01 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:02 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:03 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:38:03 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:04 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:05 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:06 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:07 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:08 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:38:08 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:09 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:10 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:11 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:12 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:13 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:38:13 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:14 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:15 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:16 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:17 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:18 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:38:18 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:19 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:20 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:21 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:22 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:38:23 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:38:23 снимок принят: measurementId=2d3f3a7c-ec95-4c10-8935-75a29b0b045b measuredAt=2026-12-18T06:38:23.631Z
+collector: 2026/12/18 13:38:28 снимок принят: measurementId=68144e10-0745-4cb6-a808-31fa82285efb measuredAt=2026-12-18T06:38:28.637Z
+collector: 2026/12/18 13:38:33 снимок принят: measurementId=85e83cae-95a7-49a1-b022-04f0bbf5be1b measuredAt=2026-12-18T06:38:33.643Z
+collector: 2026/12/18 13:38:38 снимок принят: measurementId=8dae4053-46a0-4ffe-aedf-f17b42ba839f measuredAt=2026-12-18T06:38:38.649Z
+collector: 2026/12/18 13:38:43 снимок принят: measurementId=c79fff30-8223-4381-a11c-8893b440aa98 measuredAt=2026-12-18T06:38:43.651Z
+collector: 2026/12/18 13:38:48 снимок принят: measurementId=d38f2d27-c7cc-43a0-99a6-8409e3db183c measuredAt=2026-12-18T06:38:48.656Z
+collector: 2026/12/18 13:38:53 снимок принят: measurementId=d1546d7a-1c2d-4af4-ba38-d584a16a24e3 measuredAt=2026-12-18T06:38:53.661Z
+collector: 2026/12/18 13:38:58 снимок принят: measurementId=98c6c9d4-a12c-4f12-bd95-d10d53961af2 measuredAt=2026-12-18T06:38:58.667Z
+collector: 2026/12/18 13:39:03 снимок принят: measurementId=abc98fc7-f280-400f-87b0-3f15e3498401 measuredAt=2026-12-18T06:39:03.673Z
+collector: 2026/12/18 13:39:08 снимок принят: measurementId=01831ccb-f99c-44f9-9e88-e4753f2be920 measuredAt=2026-12-18T06:39:08.678Z
+collector: 2026/12/18 13:39:13 снимок принят: measurementId=c3ccf228-6aed-4871-9783-04be562a44e3 measuredAt=2026-12-18T06:39:13.684Z
+collector: 2026/12/18 13:39:18 снимок принят: measurementId=dbb3937a-ebb9-47ab-8672-043709fc1a0b measuredAt=2026-12-18T06:39:18.686Z
+collector: 2026/12/18 13:39:23 снимок принят: measurementId=c29b8ed1-0827-424e-ac8f-40dfb84595a8 measuredAt=2026-12-18T06:39:23.690Z
+collector: 2026/12/18 13:39:28 снимок принят: measurementId=8235da4d-7e72-4fd5-8c11-ae76ee17b7ef measuredAt=2026-12-18T06:39:28.696Z
+collector: 2026/12/18 13:39:33 снимок принят: measurementId=91602655-bb0d-4f57-9d0f-05b5111a0e9f measuredAt=2026-12-18T06:39:33.701Z
+collector: 2026/12/18 13:39:38 снимок принят: measurementId=c04cfcbc-eea2-4d0b-b30a-599c1592bdf5 measuredAt=2026-12-18T06:39:38.706Z
+collector: 2026/12/18 13:39:43 снимок принят: measurementId=524074e1-ac4f-4dcd-ad3d-5974563f8bde measuredAt=2026-12-18T06:39:43.711Z
+collector: 2026/12/18 13:39:48 снимок принят: measurementId=d2a2eed7-395d-4a6e-9d61-7274bb41b65c measuredAt=2026-12-18T06:39:48.716Z
+collector: 2026/12/18 13:39:53 снимок принят: measurementId=8414c2aa-233f-47c6-b727-9e3da38cbfea measuredAt=2026-12-18T06:39:53.721Z
+collector: 2026/12/18 13:39:58 снимок принят: measurementId=72a3bf7c-681c-4828-9235-5ae58caa9377 measuredAt=2026-12-18T06:39:58.723Z
+collector: 2026/12/18 13:40:03 снимок принят: measurementId=195afd4e-dc0b-4404-9145-bc17eab54beb measuredAt=2026-12-18T06:40:03.730Z
+collector: 2026/12/18 13:40:08 снимок принят: measurementId=39d3d79f-301f-4b1f-8bbc-edce6e143141 measuredAt=2026-12-18T06:40:08.732Z
+collector: 2026/12/18 13:40:13 снимок принят: measurementId=43e6ab00-3bfe-483a-b908-98118c44e564 measuredAt=2026-12-18T06:40:13.737Z
+collector: 2026/12/18 13:40:18 снимок принят: measurementId=bfc72a4c-481c-4a7f-8456-8a8c6096fce0 measuredAt=2026-12-18T06:40:18.743Z
+collector: 2026/12/18 13:40:23 снимок принят: measurementId=e936861b-d67a-45f2-8fab-ea9260a6a6a1 measuredAt=2026-12-18T06:40:23.748Z
+collector: 2026/12/18 13:40:28 снимок принят: measurementId=ee6e603c-780c-4b5d-b9ef-fea7f1db15a6 measuredAt=2026-12-18T06:40:28.753Z
+collector: 2026/12/18 13:40:33 снимок принят: measurementId=08c21c0d-b8c0-4479-877d-eec886cacad3 measuredAt=2026-12-18T06:40:33.758Z
+collector: 2026/12/18 13:40:38 снимок принят: measurementId=9ef331d7-dac0-4052-9014-b898b29deb82 measuredAt=2026-12-18T06:40:38.762Z
+collector: 2026/12/18 13:40:43 снимок принят: measurementId=b69c338e-23ca-4420-89cf-aca2027dbc61 measuredAt=2026-12-18T06:40:43.764Z
+collector: 2026/12/18 13:40:48 снимок принят: measurementId=c6025771-20fb-4e2e-8b04-c4c2e9655c97 measuredAt=2026-12-18T06:40:48.770Z
+collector: 2026/12/18 13:40:53 снимок принят: measurementId=1073458b-0027-4e1c-b9a7-9314864b4550 measuredAt=2026-12-18T06:40:53.776Z
+collector: 2026/12/18 13:40:58 снимок принят: measurementId=f0fad828-bcd4-4898-91a7-103bd1a949d5 measuredAt=2026-12-18T06:40:58.781Z
+collector: 2026/12/18 13:41:03 снимок принят: measurementId=68defaea-e1d8-48cd-a449-aa6897ab2e59 measuredAt=2026-12-18T06:41:03.786Z
+collector: 2026/12/18 13:41:08 снимок принят: measurementId=6fe680a7-1b64-44f4-95c9-308313fbad64 measuredAt=2026-12-18T06:41:08.792Z
+collector: 2026/12/18 13:41:13 снимок принят: measurementId=f39e2a1f-ea48-42cb-94a5-d15187fd99e7 measuredAt=2026-12-18T06:41:13.797Z
+collector: 2026/12/18 13:41:18 снимок принят: measurementId=0c5ff87c-5b45-45df-bb48-424307d5f300 measuredAt=2026-12-18T06:41:18.802Z
+collector: 2026/12/18 13:41:23 снимок принят: measurementId=14c966e9-e337-4aaa-9937-8d0c6b83d045 measuredAt=2026-12-18T06:41:23.808Z
+collector: 2026/12/18 13:41:28 снимок принят: measurementId=43871fe7-ec04-425a-81a2-b88390c3e3f7 measuredAt=2026-12-18T06:41:28.809Z
+collector: 2026/12/18 13:41:33 снимок принят: measurementId=aa127159-0160-4677-937c-0bfd17a86acd measuredAt=2026-12-18T06:41:33.815Z
+collector: 2026/12/18 13:41:38 снимок принят: measurementId=27a9625d-1406-484e-8d8c-40b8de90a916 measuredAt=2026-12-18T06:41:38.818Z
+collector: 2026/12/18 13:41:43 снимок принят: measurementId=74f60fb0-03c3-47e9-92e6-f83dd673ec9c measuredAt=2026-12-18T06:41:43.823Z
+collector: 2026/12/18 13:41:48 снимок принят: measurementId=ede20707-198f-49e1-9308-7f2bbe4afef0 measuredAt=2026-12-18T06:41:48.829Z
+collector: 2026/12/18 13:41:53 снимок принят: measurementId=90f7de80-ef0b-43e5-b3b1-cd50f9f7f411 measuredAt=2026-12-18T06:41:53.835Z
+collector: 2026/12/18 13:41:58 снимок принят: measurementId=a872ef24-c0dd-4da6-ad87-84471c1c4636 measuredAt=2026-12-18T06:41:58.837Z
+collector: 2026/12/18 13:42:03 снимок принят: measurementId=ae67e1fb-58b4-49b1-9808-1bc8633696f6 measuredAt=2026-12-18T06:42:03.842Z
+collector: 2026/12/18 13:42:08 снимок принят: measurementId=92a029d0-56e9-4dde-83b9-107444e7fceb measuredAt=2026-12-18T06:42:08.847Z
+collector: 2026/12/18 13:42:13 снимок принят: measurementId=1f03bea5-f834-4775-a3ae-7e29457d0f2a measuredAt=2026-12-18T06:42:13.852Z
+collector: 2026/12/18 13:42:18 снимок принят: measurementId=91f41df1-e3f8-486f-80d3-b1ce2ba2fac1 measuredAt=2026-12-18T06:42:18.858Z
+collector: 2026/12/18 13:42:23 снимок принят: measurementId=8cceb841-962c-4d54-ad25-3aa353b563c5 measuredAt=2026-12-18T06:42:23.863Z
+collector: 2026/12/18 13:42:28 снимок принят: measurementId=2f4c118f-47e5-4aea-8014-95aaacf9d7c6 measuredAt=2026-12-18T06:42:28.869Z
+collector: 2026/12/18 13:42:33 снимок принят: measurementId=a83ae3c8-a36b-47ea-917e-446608f88c3f measuredAt=2026-12-18T06:42:33.874Z
+collector: 2026/12/18 13:42:38 снимок принят: measurementId=d42fdd95-a3d0-4a3f-bc9a-f6f31bbaa999 measuredAt=2026-12-18T06:42:38.879Z
+collector: 2026/12/18 13:42:43 снимок принят: measurementId=22036874-c337-4c19-b3b1-d7959c50cc87 measuredAt=2026-12-18T06:42:43.884Z
+collector: 2026/12/18 13:42:48 снимок принят: measurementId=c90a4256-943f-4261-b296-65759118114e measuredAt=2026-12-18T06:42:48.889Z
+collector: 2026/12/18 13:42:53 снимок принят: measurementId=0d7ee580-8db3-42e2-ba79-1c337dc99302 measuredAt=2026-12-18T06:42:53.894Z
+collector: 2026/12/18 13:42:58 снимок принят: measurementId=06f4c920-82ac-4702-a704-d22e9a5ada09 measuredAt=2026-12-18T06:42:58.896Z
+collector: 2026/12/18 13:43:03 снимок принят: measurementId=1bb29fac-1690-4ffc-971c-48f08b8a5c0e measuredAt=2026-12-18T06:43:03.901Z
+collector: 2026/12/18 13:43:08 снимок принят: measurementId=88c1ad5e-4666-4e19-af7e-542ef8688255 measuredAt=2026-12-18T06:43:08.904Z
+collector: 2026/12/18 13:43:13 снимок принят: measurementId=84f590ab-f5d0-49b4-9c39-a23e3bbad1d9 measuredAt=2026-12-18T06:43:13.910Z
+collector: 2026/12/18 13:43:18 снимок принят: measurementId=a75874dd-f9f7-4007-9d3e-784f6726e8b4 measuredAt=2026-12-18T06:43:18.915Z
+collector: 2026/12/18 13:43:23 снимок принят: measurementId=6a0be299-57ba-4cfa-bb70-d24352500eeb measuredAt=2026-12-18T06:43:23.921Z
+collector: 2026/12/18 13:43:28 снимок принят: measurementId=dbce193a-b7fe-4a5f-bdc5-6a73c1382007 measuredAt=2026-12-18T06:43:28.927Z
+collector: 2026/12/18 13:43:33 снимок принят: measurementId=5a1c32e7-eff3-4007-96ce-a0895cf7d0cd measuredAt=2026-12-18T06:43:33.928Z
+collector: 2026/12/18 13:43:38 снимок принят: measurementId=31257c2d-baea-408b-8125-5eea54ced5eb measuredAt=2026-12-18T06:43:38.933Z
+collector: 2026/12/18 13:43:43 снимок принят: measurementId=eeb352b9-bf1a-44de-94c5-9819df36e04f measuredAt=2026-12-18T06:43:43.939Z
+collector: 2026/12/18 13:43:48 снимок принят: measurementId=97533552-221e-4231-b427-c89e93755892 measuredAt=2026-12-18T06:43:48.945Z
+collector: 2026/12/18 13:43:53 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:43:54 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:43:55 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:43:56 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:43:57 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:43:58 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:43:58 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:43:59 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:00 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:01 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:02 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:03 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:03 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:04 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:05 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:06 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:07 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:08 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:08 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:09 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:10 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:11 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:12 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:13 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:13 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:14 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:15 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:16 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:17 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:18 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:18 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:19 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:20 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:21 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:22 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:23 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:23 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:24 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:25 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:26 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:27 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:28 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:28 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:29 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:30 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:31 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:32 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:33 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:33 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:34 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:35 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:36 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:37 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:38 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:38 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:39 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:40 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:41 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:42 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:43 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:43 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:44 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:45 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:46 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:47 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:48 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:48 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:49 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:50 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:51 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:52 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:53 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:53 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:54 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:55 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:56 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:57 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:58 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:44:58 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:44:59 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:00 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:01 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:02 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:03 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:03 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:04 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:05 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:06 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:07 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:08 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:08 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:09 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:10 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:11 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:12 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:13 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:13 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:14 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:15 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:16 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:17 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:18 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:18 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:19 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:20 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:21 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:22 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:23 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:23 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:24 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:25 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:26 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:27 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:28 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:28 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:29 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:30 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:31 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:32 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:33 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:33 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:34 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:35 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:36 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:37 временная ошибка отправки: Post "http://127.0.0.1:18085/api/v1/nodes/94db78a3-8e48-426d-948c-4c385cfa741c/measurements": dial tcp 127.0.0.1:18085: connect: connection refused
+collector: 2026/12/18 13:45:38 окно отправки истекло; снимок отброшен, очереди нет
+collector: 2026/12/18 13:45:39 снимок принят: measurementId=435e746c-c066-40f9-9c38-44f81916ed03 measuredAt=2026-12-18T06:45:38.983Z
+collector: 2026/12/18 13:45:44 снимок принят: measurementId=7de019b5-a3ee-42a0-a8bd-2cee75d73c7c measuredAt=2026-12-18T06:45:43.989Z
+collector: 2026/12/18 13:45:49 снимок принят: measurementId=9d905292-35a7-4047-a6a8-7c542b62dfe7 measuredAt=2026-12-18T06:45:48.991Z
+collector: 2026/12/18 13:45:54 снимок принят: measurementId=ffedee37-abe3-4876-8f96-6cb0d1d9fd35 measuredAt=2026-12-18T06:45:53.995Z
+collector: 2026/12/18 13:45:59 снимок принят: measurementId=d364400e-126a-41be-a03d-22dcb55fcaac measuredAt=2026-12-18T06:45:59.001Z
+collector: 2026/12/18 13:46:04 снимок принят: measurementId=73cfc539-6a93-48c7-a08b-5de69b3446af measuredAt=2026-12-18T06:46:04.007Z
+collector: 2026/12/18 13:46:09 снимок принят: measurementId=18712de6-d09f-4b52-aa98-28fc3e9b8560 measuredAt=2026-12-18T06:46:09.013Z
+collector: 2026/12/18 13:46:14 снимок принят: measurementId=897b5504-1edc-41a1-939d-6505c4ed9204 measuredAt=2026-12-18T06:46:14.018Z
+collector: 2026/12/18 13:46:19 снимок принят: measurementId=fd5196ce-d57c-41d1-9778-7a17175c295d measuredAt=2026-12-18T06:46:19.024Z
+collector: 2026/12/18 13:46:24 снимок принят: measurementId=004bb383-44ef-4b78-9b86-b597692bf0f9 measuredAt=2026-12-18T06:46:24.030Z
+collector: 2026/12/18 13:46:29 снимок принят: measurementId=194ecabf-5dfb-44f7-9853-33ddc6042026 measuredAt=2026-12-18T06:46:29.036Z
+collector: 2026/12/18 13:46:34 снимок принят: measurementId=5a89c489-c622-4763-818e-6ca1db9afa4f measuredAt=2026-12-18T06:46:34.041Z
+collector: 2026/12/18 13:46:39 снимок принят: measurementId=1ff49217-1070-4a93-82f0-8053d3b6277f measuredAt=2026-12-18T06:46:39.046Z
+collector: 2026/12/18 13:46:44 снимок принят: measurementId=cdd2a6a1-2a53-4916-9aac-b402f2017e04 measuredAt=2026-12-18T06:46:44.052Z
+collector: 2026/12/18 13:46:48 остановлен

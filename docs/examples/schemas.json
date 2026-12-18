@@ -9,5 +9,7 @@
   "health.json": "Health",
   "measurement-windows-partial.json": "Measurement",
   "node-no-data.json": "NodeDetail",
-  "node-stale.json": "NodeDetail"
+  "node-stale.json": "NodeDetail",
+  "analysis.json": "Analysis",
+  "analysis-empty.json": "Analysis"
 }

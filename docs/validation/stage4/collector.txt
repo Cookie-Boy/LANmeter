@@ -1,0 +1,39 @@
+collector: 2026/12/18 12:47:54 nodeId=a6b5f445-65db-4241-8500-ee9fa6c97ffd server=http://127.0.0.1:18084 interval=5s state-file=/tmp/lanmeter-stage4-ui/node-id
+collector: 2026/12/18 12:47:54 узел зарегистрирован: a6b5f445-65db-4241-8500-ee9fa6c97ffd
+collector: 2026/12/18 12:47:59 снимок принят: measurementId=f8d73fd6-0217-4896-b8f9-68eed4fb556e measuredAt=2026-12-18T05:47:59.300Z
+collector: 2026/12/18 12:48:04 снимок принят: measurementId=5c202ee2-4301-4f6f-b779-7e599b570c77 measuredAt=2026-12-18T05:48:04.306Z
+collector: 2026/12/18 12:48:09 снимок принят: measurementId=7e17c605-d6fd-4c68-aba2-e3fb885ce7fc measuredAt=2026-12-18T05:48:09.310Z
+collector: 2026/12/18 12:48:14 снимок принят: measurementId=b1d739d8-eb90-45e2-999b-fb6dacb8ee68 measuredAt=2026-12-18T05:48:14.315Z
+collector: 2026/12/18 12:48:19 снимок принят: measurementId=6e8e168b-1347-4938-b55a-68e919a363a9 measuredAt=2026-12-18T05:48:19.320Z
+collector: 2026/12/18 12:48:24 снимок принят: measurementId=0cbae0c6-0d15-4ed0-b4e7-0954911e319a measuredAt=2026-12-18T05:48:24.325Z
+collector: 2026/12/18 12:48:29 снимок принят: measurementId=a21ea32d-cad6-45a7-b3b0-297b2b3421f6 measuredAt=2026-12-18T05:48:29.329Z
+collector: 2026/12/18 12:48:34 снимок принят: measurementId=3aaf5573-6977-45b2-844f-6c4bd717dc32 measuredAt=2026-12-18T05:48:34.335Z
+collector: 2026/12/18 12:48:39 снимок принят: measurementId=d6116a6a-5437-4d9f-850c-259dddeac8a5 measuredAt=2026-12-18T05:48:39.341Z
+collector: 2026/12/18 12:48:44 снимок принят: measurementId=0b42846e-0ca9-461f-919a-b211de301350 measuredAt=2026-12-18T05:48:44.347Z
+collector: 2026/12/18 12:48:49 снимок принят: measurementId=49a702f6-a4fa-4729-929b-e9e554527ae4 measuredAt=2026-12-18T05:48:49.352Z
+collector: 2026/12/18 12:48:54 снимок принят: measurementId=3c4d46db-589e-4b8a-95bc-38bcc72719d1 measuredAt=2026-12-18T05:48:54.357Z
+collector: 2026/12/18 12:48:59 снимок принят: measurementId=c01e3a25-b90f-4a16-b96a-f81150f96845 measuredAt=2026-12-18T05:48:59.362Z
+collector: 2026/12/18 12:49:04 снимок принят: measurementId=4ecb1846-9e22-49d5-9594-50802893932e measuredAt=2026-12-18T05:49:04.367Z
+collector: 2026/12/18 12:49:09 снимок принят: measurementId=d876e07a-52b4-493c-9576-5b91252a70ce measuredAt=2026-12-18T05:49:09.373Z
+collector: 2026/12/18 12:49:11 остановлен
+collector: 2026/12/18 12:54:42 nodeId=a6b5f445-65db-4241-8500-ee9fa6c97ffd server=http://127.0.0.1:18084 interval=5s state-file=/tmp/lanmeter-stage4-ui/node-id
+collector: 2026/12/18 12:54:43 узел зарегистрирован: a6b5f445-65db-4241-8500-ee9fa6c97ffd
+collector: 2026/12/18 12:54:48 снимок принят: measurementId=1bd32ed2-4660-40b8-ae1a-51938bc39f63 measuredAt=2026-12-18T05:54:48.013Z
+collector: 2026/12/18 12:54:53 снимок принят: measurementId=f320752a-9925-4a42-bded-949884dbcbf0 measuredAt=2026-12-18T05:54:53.018Z
+collector: 2026/12/18 12:54:58 снимок принят: measurementId=eb868563-24d3-4efe-8e6d-4482a5f24374 measuredAt=2026-12-18T05:54:58.024Z
+collector: 2026/12/18 12:55:03 снимок принят: measurementId=d011e64e-4147-4397-adb8-a05705cfa155 measuredAt=2026-12-18T05:55:03.027Z
+collector: 2026/12/18 12:55:08 снимок принят: measurementId=ebd80b8e-18b3-4de5-ae93-809e2e4a4038 measuredAt=2026-12-18T05:55:08.032Z
+collector: 2026/12/18 12:55:13 снимок принят: measurementId=d94bcd85-158b-4395-953b-ad271bb34620 measuredAt=2026-12-18T05:55:13.038Z
+collector: 2026/12/18 12:55:18 снимок принят: measurementId=52952fc5-042c-4a8d-b038-7857be5815cc measuredAt=2026-12-18T05:55:18.043Z
+collector: 2026/12/18 12:55:23 снимок принят: measurementId=fe27bc97-fec5-4164-99c1-2b34cfb2fa16 measuredAt=2026-12-18T05:55:23.050Z
+collector: 2026/12/18 12:55:28 снимок принят: measurementId=296f96bc-d5b0-4d15-8a1a-af6f25bee0f3 measuredAt=2026-12-18T05:55:28.055Z
+collector: 2026/12/18 12:55:33 снимок принят: measurementId=f1cfa945-f7c7-4bff-90a5-1bf70144b265 measuredAt=2026-12-18T05:55:33.061Z
+collector: 2026/12/18 12:55:38 снимок принят: measurementId=2cd6cfdd-4b73-4db3-8c11-2206349e66a2 measuredAt=2026-12-18T05:55:38.066Z
+collector: 2026/12/18 12:55:43 снимок принят: measurementId=4df588f7-0985-431d-8bba-920596dca819 measuredAt=2026-12-18T05:55:43.071Z
+collector: 2026/12/18 12:55:48 снимок принят: measurementId=0c58b518-ac33-4274-8ead-8e7881a4a912 measuredAt=2026-12-18T05:55:48.077Z
+collector: 2026/12/18 12:55:53 снимок принят: measurementId=be695f9c-1bee-4f67-9922-cf14a4a34a7f measuredAt=2026-12-18T05:55:53.083Z
+collector: 2026/12/18 12:55:58 снимок принят: measurementId=c782482b-7554-455a-b398-fd321031dced measuredAt=2026-12-18T05:55:58.085Z
+collector: 2026/12/18 12:56:03 снимок принят: measurementId=d401d809-9b8b-40b2-a4ee-f835d59fe9c2 measuredAt=2026-12-18T05:56:03.092Z
+collector: 2026/12/18 12:56:08 снимок принят: measurementId=5b0c0010-efa9-4a5e-86e8-274b790962f0 measuredAt=2026-12-18T05:56:08.098Z
+collector: 2026/12/18 12:56:13 снимок принят: measurementId=265a64d2-4208-4d39-92bb-e950c88b8bab measuredAt=2026-12-18T05:56:13.103Z
+collector: 2026/12/18 12:56:16 остановлен

@@ -266,4 +266,128 @@ class TelemetryHttpTest {
         assertEquals("stale",json(send("GET",otherPath,null),200).path("node").path("freshness").asString());
     }
 
+    private String windowPath(String suffix, String from, String to) {
+        return BASE+suffix+"?from="+from+"&to="+to;
+    }
+    @Test void analysisUsesKnownObservationsAndReceivedWindowNotInterpolationOrCpuWeights() throws Exception {
+        register();
+        ObjectNode m=measurement(); ((ObjectNode)m.get("cpu")).put("usagePercent",0);
+        ((ObjectNode)m.get("memory")).put("availableBytes",100);
+        json(send("POST",BASE+"/measurements",m.toString()),201);
+        clock.at=clock.at.plusSeconds(5); m=measurement(); ((ObjectNode)m.get("cpu")).put("usagePercent",100);
+        ((ObjectNode)m.get("cpu")).put("sampleDurationMs",20000);
+        ((ObjectNode)m.get("memory")).putNull("availableBytes");
+        json(send("POST",BASE+"/measurements",m.toString()),201);
+        clock.at=clock.at.plusSeconds(55); m=measurement(); ((ObjectNode)m.get("cpu")).putNull("usagePercent");
+        ((ObjectNode)m.get("memory")).put("availableBytes",300);
+        json(send("POST",BASE+"/measurements",m.toString()),201);
+        String from="2026-12-18T03:00:00Z",to="2026-12-18T03:01:00Z";
+        var first=json(send("GET",windowPath("/analysis",from,to),null),200);
+        assertEquals(2,first.path("totalMeasurements").asInt()); // to is excluded
+        assertEquals(50,first.path("cpu").path("mean").asDouble(),0.00001);
+        assertEquals(100,first.path("ramAvailable").path("mean").asDouble(),0.00001);
+        assertEquals("partial",first.path("ramAvailable").path("status").asString());
+        var all=json(send("GET",windowPath("/analysis",from,"2026-12-18T03:01:01Z"),null),200);
+        assertTrue(all.path("complete").asBoolean()); assertEquals(3,all.path("totalMeasurements").asInt());
+        assertEquals(50,all.path("cpu").path("mean").asDouble(),0.00001);
+        assertEquals(200,all.path("ramAvailable").path("mean").asDouble(),0.00001);
+        assertEquals(2,all.path("cpu").path("knownCount").asInt()); assertEquals(1,all.path("cpu").path("unknownCount").asInt());
+        assertEquals(1,all.path("gapCount").asInt()); assertEquals(55,all.path("maxGapSeconds").asDouble());
+        var single=json(send("GET",windowPath("/analysis",from,"2026-12-18T03:00:01Z"),null),200);
+        assertEquals(0,single.path("cpu").path("mean").asDouble()); assertEquals("single",single.path("cpu").path("status").asString());
+        var unknown=json(send("GET",windowPath("/analysis",to,"2026-12-18T03:01:01Z"),null),200);
+        assertTrue(unknown.path("cpu").path("mean").isNull()); assertEquals("unavailable",unknown.path("cpu").path("status").asString());
+        assertEquals(1,unknown.path("cpu").path("unknownCount").asInt());
+        var empty=json(send("GET",windowPath("/analysis","2026-12-18T02:59:59Z",from),null),200);
+        assertEquals(0,empty.path("totalMeasurements").asInt()); assertTrue(empty.path("cpu").path("mean").isNull());
+        for(String suffix:List.of("/analysis","/history.csv")) {
+            error(send("GET",windowPath(suffix,to,from),null),400,"BAD_REQUEST");
+            error(send("GET",windowPath(suffix,from,"2026-12-19T03:00:00.001Z"),null),400,"BAD_REQUEST");
+            error(send("GET",windowPath(suffix,from,to).replace(NODE,"00000000-0000-4000-8000-000000000001"),null),404,"NODE_NOT_FOUND");
+        }
+    }
+    /** Independent CSV reader for quoted commas, quotes and CR/LF; actual browser file is also read by Python csv. */
+    private List<List<String>> csv(String text) {
+        var records=new ArrayList<List<String>>(); var row=new ArrayList<String>(); var cell=new StringBuilder();
+        boolean quoted=false;
+        for(int i=text.startsWith("\ufeff")?1:0;i<text.length();i++) {
+            char c=text.charAt(i);
+            if(c=='"') {
+                if(quoted && i+1<text.length() && text.charAt(i+1)=='"'){cell.append('"');i++;}
+                else quoted=!quoted;
+            } else if(!quoted && (c==',' || c=='\r' || c=='\n')) {
+                row.add(cell.toString());cell.setLength(0);
+                if(c!=','){records.add(List.copyOf(row));row.clear();if(c=='\r' && i+1<text.length() && text.charAt(i+1)=='\n')i++;}
+            } else cell.append(c);
+        }
+        assertFalse(quoted); assertEquals(0,cell.length()); assertTrue(row.isEmpty());
+        return records;
+    }
+    @Test void csvIsCompleteUnicodeEscapedFormulaSafeAndDoesNotRepeatCpuAcrossVolumes() throws Exception {
+        register(); ObjectNode m=measurement(); ((ObjectNode)m.get("cpu")).put("usagePercent",0);
+        var volumes=(tools.jackson.databind.node.ArrayNode)m.get("filesystems");
+        var f=(ObjectNode)volumes.get(0); f.put("mountPoint"," =HYPERLINK(\"x,y\")\r\nТест"); f.put("device","\t+1"); f.put("fsType","@formula");
+        var f2=f.deepCopy(); f2.put("mountPoint","/second"); f2.putNull("availableBytes"); volumes.add(f2);
+        json(send("POST",BASE+"/measurements",m.toString()),201);
+        m=measurement(); m.putNull("filesystems"); json(send("POST",BASE+"/measurements",m.toString()),201);
+        m=measurement();m.putArray("filesystems");json(send("POST",BASE+"/measurements",m.toString()),201);
+        var response=send("GET",windowPath("/history.csv","2026-12-18T03:00:00Z","2026-12-18T03:01:00Z"),null);
+        assertEquals(200,response.statusCode()); assertTrue(response.headers().firstValue("content-type").orElseThrow().startsWith("text/csv"));
+        assertEquals("3",response.headers().firstValue("X-LANmeter-Measurement-Count").orElseThrow());
+        assertEquals("2",response.headers().firstValue("X-LANmeter-Filesystem-Count").orElseThrow());
+        assertEquals(response.body().getBytes(StandardCharsets.UTF_8).length,Long.parseLong(response.headers().firstValue("content-length").orElseThrow()));
+        assertTrue(response.headers().firstValue("content-disposition").orElseThrow().contains(NODE));
+        var records=csv(response.body()); assertEquals(7,records.size());
+        for(var row:records)assertEquals(22,row.size());
+        var measurements=records.stream().filter(r->r.get(0).equals("measurement")).toList();
+        assertEquals(3,measurements.size()); assertTrue(measurements.stream().anyMatch(r->r.get(5).equals("0")));
+        assertEquals(java.util.Set.of("unknown","empty","present"),measurements.stream().map(r->r.get(10)).collect(java.util.stream.Collectors.toSet()));
+        var fs=records.stream().filter(r->r.get(0).equals("filesystem")).toList();
+        assertTrue(fs.stream().anyMatch(r->r.get(11).equals("' =HYPERLINK(\"x,y\")\r\nТест")));
+        assertTrue(fs.stream().allMatch(r->r.subList(5,11).stream().allMatch(String::isEmpty)));
+        assertTrue(fs.stream().allMatch(r->r.get(12).equals("'\t+1") && r.get(13).equals("'@formula")));
+        assertEquals("summary",records.getLast().get(0));assertEquals("3",records.getLast().get(20));assertEquals("2",records.getLast().get(21));
+    }
+    @Test void analysisAndCsvHaveNoGraphPageCap() throws Exception {
+        register(); var batch=new ArrayList<Object[]>();
+        for(int i=0;i<20001;i++)batch.add(new Object[]{NODE,String.format("00000000-0000-4000-8000-%012x",i),
+                clock.at.atOffset(ZoneOffset.UTC),clock.at.atOffset(ZoneOffset.UTC),"0",5000,null,0L,null,false});
+        jdbc.batchUpdate("INSERT INTO measurements VALUES(?,?,?,?,?,?,?,?,?,?)",batch);
+        var summary=json(send("GET",windowPath("/analysis","2026-12-18T03:00:00Z","2026-12-18T03:00:01Z"),null),200);
+        assertEquals(20001,summary.path("totalMeasurements").asInt());assertEquals(0,summary.path("ramAvailable").path("mean").asDouble());
+        var response=send("GET",windowPath("/history.csv","2026-12-18T03:00:00Z","2026-12-18T03:00:01Z"),null);
+        assertEquals(200,response.statusCode());var records=csv(response.body());assertEquals(20003,records.size());
+        assertEquals("20001",records.getLast().get(20));assertEquals("0",records.getLast().get(21));
+    }
+    @Test void analysisDatabaseFailureIsNotAnEmptySuccessOrPartialCsv() throws Exception {
+        register();json(send("POST",BASE+"/measurements",measurement().toString()),201);
+        jdbc.execute("ALTER TABLE measurements RENAME COLUMN cpu_usage TO injected_cpu_failure");
+        try {
+            for(String suffix:List.of("/analysis","/history.csv"))
+                error(send("GET",windowPath(suffix,"2026-12-18T03:00:00Z","2026-12-18T03:01:00Z"),null),500,"INTERNAL_ERROR");
+        } finally {jdbc.execute("ALTER TABLE measurements RENAME COLUMN injected_cpu_failure TO cpu_usage");}
+    }
+
+    @Test void analysisAndCsvKeepOneSnapshotWhileAnotherConnectionCommits() throws Exception {
+        register();json(send("POST",BASE+"/measurements",measurement().toString()),201);
+        var ready=new java.util.concurrent.CountDownLatch(1);var proceed=new java.util.concurrent.CountDownLatch(1);
+        Clock paused=new Clock() {
+            public ZoneId getZone(){return ZoneOffset.UTC;}
+            public Clock withZone(ZoneId zone){return this;}
+            public Instant instant(){ready.countDown();try {if(!proceed.await(5,java.util.concurrent.TimeUnit.SECONDS))throw new AssertionError("snapshot timeout");}
+                catch(InterruptedException error){throw new RuntimeException(error);}return clock.at;}
+        };
+        var analysis=new ru.lanmeter.server.telemetry.AnalysisStore(jdbc,
+                new org.springframework.jdbc.datasource.DataSourceTransactionManager(source),new Schema(source,jdbc),paused,30);
+        try(var pool=Executors.newSingleThreadExecutor()) {
+            var future=pool.submit(()->analysis.analyze(NODE,clock.at,clock.at.plusSeconds(1)));
+            assertTrue(ready.await(5,java.util.concurrent.TimeUnit.SECONDS));
+            // Commit a new matching row after the read transaction established its snapshot.
+            jdbc.update("INSERT INTO measurements VALUES(?,?,?,?,?,?,?,?,?,?)",NODE,UUID.randomUUID().toString(),
+                    clock.at.atOffset(ZoneOffset.UTC),clock.at.atOffset(ZoneOffset.UTC),"100",5000,null,0L,null,false);
+            proceed.countDown();assertEquals(1,future.get(5,java.util.concurrent.TimeUnit.SECONDS).totalMeasurements());
+        } finally {proceed.countDown();}
+        assertEquals(2,analysis.analyze(NODE,clock.at,clock.at.plusSeconds(1)).totalMeasurements());
+        // CSV uses exactly the same transaction isolation and query window; its counts are independently parsed above.
+    }
 }

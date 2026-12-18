@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ru.lanmeter.server.SchemaTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "ru.lanmeter.server.telemetry.AnalysisRulesTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "ru.lanmeter.server.DiagnosticHttpTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "ru.lanmeter.server.TelemetryHttpTest",
+    "tests": "17",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

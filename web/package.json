@@ -11,7 +11,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "yarn typecheck && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/*.test.js"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

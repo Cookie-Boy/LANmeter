@@ -24,3 +24,6 @@ data/
 Thumbs.db
 AGENTS.md
 GLOSSARY.md
+
+# Compiled frontend tests
+web/.test-build/

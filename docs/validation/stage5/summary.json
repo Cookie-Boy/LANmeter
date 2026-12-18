@@ -1,0 +1,65 @@
+{
+  "stage": 5,
+  "date": "2026-12-18",
+  "frontendTests": 15,
+  "serverTests": 21,
+  "browserChecks": 12,
+  "controlledCompletenessRows": 20001,
+  "realHistoryCountsInSnapshots": [
+    0,
+    0,
+    0,
+    14,
+    0,
+    92
+  ],
+  "csvVerification": {
+    "browserFile": "lanmeter-94db78a3-8e48-426d-948c-4c385cfa741c-20261218T062347.744Z-20261218T063847.744Z.csv",
+    "window": {
+      "from": "2026-12-18T06:23:47.744Z",
+      "to": "2026-12-18T06:38:47.744Z"
+    },
+    "nodeId": "94db78a3-8e48-426d-948c-4c385cfa741c",
+    "measurements": 17,
+    "filesystemRows": 34,
+    "bytes": 13438,
+    "fullCsvMatchesHistory": true,
+    "independentMeans": {
+      "cpu": {
+        "mean": "19.599325143746438117647058823529411764705882352941",
+        "known": 17,
+        "unknown": 0
+      },
+      "ramAvailable": {
+        "mean": "2140104824.4705882352941176470588235294117647058824",
+        "known": 17,
+        "unknown": 0
+      }
+    },
+    "gapCount": 1,
+    "maxGapSeconds": "40.081"
+  },
+  "packaging": {
+    "allWebFilesMatch": true,
+    "webFiles": 2,
+    "jarSha256": "b8e0dc0d93be48c349d2dec18c9f6193a22cf37d5f238aaed7966af0e8b7c372"
+  },
+  "processes": {
+    "allStopped": true,
+    "exitCodes": [
+      143,
+      0,
+      143,
+      143
+    ]
+  },
+  "numericBrowserMetrics": "real Linux collector 0.2.0; extra registration has no measurements",
+  "windowsRuntime": "deferred, not tested",
+  "gitCommandsRun": false,
+  "limitations": [
+    "means describe observations, not continuous time coverage",
+    "CSV uses server temporary disk and browser memory; browser timeout 120s",
+    "client cancellation does not guarantee immediate SQL cancellation",
+    "Windows and inter-computer exchange deferred"
+  ]
+}

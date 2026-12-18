@@ -1,0 +1,29 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-18T13:38:20.942+07:00  INFO 20034 --- [lanmeter] [           main] ru.lanmeter.server.LanmeterApplication   : Starting LanmeterApplication v0.1.0 using Java 21.0.12 with PID 20034 (/home/vitaly/Documents/University/Kurs/server/build/libs/lanmeter-server.jar started by vitaly in /home/vitaly/Documents/University/Kurs)
+2026-12-18T13:38:20.945+07:00  INFO 20034 --- [lanmeter] [           main] ru.lanmeter.server.LanmeterApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-18T13:38:22.121+07:00  INFO 20034 --- [lanmeter] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 18085 (http)
+2026-12-18T13:38:22.136+07:00  INFO 20034 --- [lanmeter] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-18T13:38:22.136+07:00  INFO 20034 --- [lanmeter] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-18T13:38:22.160+07:00  INFO 20034 --- [lanmeter] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1162 ms
+2026-12-18T13:38:22.326+07:00  INFO 20034 --- [lanmeter] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-18T13:38:22.543+07:00  INFO 20034 --- [lanmeter] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/tmp/lanmeter-stage5-ui/data/lanmeter user=SA
+2026-12-18T13:38:22.545+07:00  INFO 20034 --- [lanmeter] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-18T13:38:22.673+07:00  INFO 20034 --- [lanmeter] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-18T13:38:22.989+07:00  INFO 20034 --- [lanmeter] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 18085 (http) with context path '/'
+2026-12-18T13:38:23.010+07:00  INFO 20034 --- [lanmeter] [           main] ru.lanmeter.server.LanmeterApplication   : Started LanmeterApplication in 2.508 seconds (process running for 2.983)
+2026-12-18T13:38:23.077+07:00  INFO 20034 --- [lanmeter] [.1-18085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18T13:38:23.078+07:00  INFO 20034 --- [lanmeter] [.1-18085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18T13:38:23.079+07:00  INFO 20034 --- [lanmeter] [.1-18085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-18T13:43:50.776+07:00  INFO 20034 --- [lanmeter] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-18T13:43:50.785+07:00  INFO 20034 --- [lanmeter] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-18T13:43:50.792+07:00  INFO 20034 --- [lanmeter] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-18T13:43:50.796+07:00  INFO 20034 --- [lanmeter] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
